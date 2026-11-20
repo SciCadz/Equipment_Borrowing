@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CareFlow.Desktop.Views.NewBookingView">
+
+  <ScrollViewer>
+    <Grid ColumnDefinitions="340,*" Margin="16">
+
+      <!-- Booking form -->
+      <StackPanel Grid.Column="0" Spacing="12" Margin="0,0,24,0">
+        <TextBlock Classes="heading" Text="New diagnostic booking" />
+
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="Patient" />
+          <ComboBox ItemsSource="{Binding Patients}"
+                    SelectedItem="{Binding SelectedPatient}"
+                    PlaceholderText="Select a patient"
+                    HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Display}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="Booking date" />
+          <DatePicker SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Stretch" />
+        </StackPanel>
+
+        <Button Classes="primary"
+                Content="Confirm booking"
+                Command="{Binding ConfirmBookingCommand}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center" />
+
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" />
+
+        <TextBlock Classes="status error" Text="{Binding StatusMessage}" IsVisible="{Binding IsError}" />
+        <TextBlock Classes="status success" Text="{Binding StatusMessage}" IsVisible="{Binding HasSuccess}" />
+      </StackPanel>
+
+      <!-- Services and capacity for the chosen date -->
+      <Border Grid.Column="1" Classes="card" VerticalAlignment="Top">
+        <StackPanel>
+          <TextBlock Classes="heading" Text="Services and remaining capacity" />
+          <TextBlock Classes="subheading" Text="{Binding SelectionSummary}" />
+
+          <ItemsControl ItemsSource="{Binding Services}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Padding="10,8" Margin="0,0,0,6" CornerRadius="4" Background="#10808080">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" Content="{Binding Name}" />
+                    <TextBlock Grid.Column="1" Text="{Binding AvailabilityText}" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+    </Grid>
+  </ScrollViewer>
+
+</UserControl>

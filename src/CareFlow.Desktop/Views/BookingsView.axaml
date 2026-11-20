@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CareFlow.Desktop.Views.BookingsView">
+
+  <Grid ColumnDefinitions="*,*" Margin="16">
+
+    <!-- List -->
+    <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,16,0">
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+        <TextBlock Classes="heading" Text="Confirmed bookings" />
+        <Button Grid.Column="1" Content="Refresh" Command="{Binding LoadCommand}" VerticalAlignment="Top" />
+      </Grid>
+
+      <ListBox Grid.Row="1" ItemsSource="{Binding Bookings}" SelectedItem="{Binding SelectedBooking}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Margin="4,6">
+              <TextBlock FontWeight="SemiBold" Text="{Binding Id, StringFormat='Booking #{0}'}" />
+              <TextBlock Text="{Binding PatientName}" />
+              <TextBlock Opacity="0.7">
+                <Run Text="{Binding BookingDate, StringFormat='{}{0:MMM d, yyyy}'}" />
+                <Run Text=" - " />
+                <Run Text="{Binding ServiceCount}" />
+                <Run Text=" service(s)" />
+              </TextBlock>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <TextBlock Grid.Row="2" Classes="status" Text="{Binding StatusMessage}" />
+    </Grid>
+
+    <!-- Detail -->
+    <Border Grid.Column="1" Classes="card" VerticalAlignment="Top">
+      <StackPanel>
+        <TextBlock Classes="heading" Text="Booking details" />
+
+        <TextBlock Text="Select a booking from the list to see its details." Opacity="0.7"
+                   IsVisible="{Binding HasNoDetail}" />
+
+        <StackPanel Spacing="6" IsVisible="{Binding HasDetail}">
+          <TextBlock FontWeight="SemiBold" Text="{Binding Detail.Id, StringFormat='Booking #{0}'}" />
+
+          <TextBlock Classes="label" Text="Patient" />
+          <TextBlock>
+            <Run Text="{Binding Detail.PatientName}" />
+            <Run Text=" (" />
+            <Run Text="{Binding Detail.PatientNumber}" />
+            <Run Text=")" />
+          </TextBlock>
+
+          <TextBlock Classes="label" Text="Booking date" />
+          <TextBlock Text="{Binding Detail.BookingDate, StringFormat='{}{0:MMMM d, yyyy}'}" />
+
+          <TextBlock Classes="label" Text="Services" />
+          <ItemsControl ItemsSource="{Binding Detail.Services}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding StringFormat='- {0}'}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <TextBlock Classes="label" Text="Confirmed at (UTC)" />
+          <TextBlock Text="{Binding Detail.CreatedAtUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+  </Grid>
+
+</UserControl>

@@ -1,0 +1,19 @@
+## .NET build output
+bin/
+obj/
+*.user
+
+## IDE
+.vs/
+.vscode/
+.idea/
+
+## SQLite databases are generated at run time - the schema comes from the migrations
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+## Performance Task documentation (screenshot-heavy binary) - submitted separately, not tracked
+docs/PT 4 Documentation.docx
+~$*.docx
