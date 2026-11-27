@@ -5,7 +5,7 @@ daily capacity of diagnostic services, book **one to three services for one pati
 all-or-nothing transaction**, and look up previously confirmed bookings. Data is stored in SQLite
 through Entity Framework Core and survives application restarts.
 
-**Team members:** `<Member 1 full name>` and `<Member 2 full name>`   <!-- TODO: fill in -->
+**Team members:** `Cadigal, Sciro Elric A.` and `Enot, Charles Matthew M.`
 
 ---
 
