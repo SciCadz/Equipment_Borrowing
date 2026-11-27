@@ -1,0 +1,11 @@
+{
+  "name": "ITSD81 Lab 5 - Equipment Borrowing",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "postCreateCommand": "bash scripts/setup-postgres.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-dotnettools.csdevkit"]
+    }
+  },
+  "forwardPorts": [5432, 5000, 5001]
+}
