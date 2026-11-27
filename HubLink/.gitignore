@@ -1,0 +1,17 @@
+## .NET build output
+bin/
+obj/
+*.user
+
+## IDE
+.vs/
+.vscode/
+.idea/
+
+## Instructor-supplied service package and local scratch files (not part of the submission)
+_server/
+_tmp/
+*.log
+
+## Local export output
+hublink-export-*.csv
