@@ -1,0 +1,6 @@
+HubLink verification run — 3 December 2026
+
+Command: dotnet test .\HubLink.sln --verbosity minimal
+API service: instructor-provided local service at http://127.0.0.1:5080 (HTTP 200 confirmed before test run)
+Build: HubLink.Core, HubLink.Desktop, and HubLink.Tests built successfully.
+Result: Passed 36, Failed 0, Skipped 0. Duration: 4 seconds.
